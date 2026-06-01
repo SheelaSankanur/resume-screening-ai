@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Resume Screening</title>
+
+    <style>
+        body{
+            font-family: Arial;
+            background:#f2f2f2;
+            padding:40px;
+        }
+
+        .container{
+            background:white;
+            padding:30px;
+            width:400px;
+            margin:auto;
+            border-radius:10px;
+        }
+
+        h2{
+            text-align:center;
+        }
+
+        button{
+            background:blue;
+            color:white;
+            border:none;
+            padding:10px;
+            width:100%;
+        }
+        button:hover{
+            background:darkblue;
+            cursor: pointer;
+        }
+
+        .score{
+            text-align:center;
+            margin-top:20px;
+            font-size:22px;
+            color:green;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>AI Resume Screening System</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit">
+            Upload Resume
+        </button>
+    </form>
+
+    {% if score %}
+    <div class="score">
+        Resume Match Score: {{ score }}%
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
